@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: itask-database
+  namespace: itask
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: database 
+  serviceName: postgresql-db
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: itask-platform
+        app.kubernetes.io/component: database 
+    spec:
+      containers:
+      - name: myapp
+        image: postgres:18
+        env:
+          - name: POSTGRES_DB
+            value: 'itask_main_db'
+          - name: POSTGRES_USER
+            value: 'itask_app'
+          - name: POSTGRES_PASSWORD
+            value: 'ipass_itask'
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+        - name: postgresql-persistent-storage
+          mountPath: /var/lib/postgresql
+  volumeClaimTemplates:
+  - metadata:
+      name: postgresql-persistent-storage
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 3Gi

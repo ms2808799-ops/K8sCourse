@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: itask-backend
+  namespace: itask
+  labels:
+    app.kubernetes.io/name: itask
+    app.kubernetes.io/component: backend
+spec:
+  containers:
+  - name: itask-backend
+    image:  msalem30/itask_backend:v1.0
+    env:
+      - name: DB_HOST
+        value: postgresql-db
+      - name: DB_PORT
+        value: "5432"
+      - name: DB_USER
+        value: itask_app
+      - name: DB_PASSWORD
+        value: ipass_itask
+    readinessProbe:
+      httpGet:
+        path: /api/health
+        port : 3000
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "200m"
+      limits:
+        memory: "128Mi"
+    ports:
+      - containerPort: 3000

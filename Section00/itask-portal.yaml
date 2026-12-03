@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: itask-frontend
+  namespace: itask
+  labels:
+    app.kubernetes.io/name: itask-platform
+    app.kubernetes.io/component: frontend
+spec:
+  containers:
+  - name: itask-frontend
+    image:  msalem30/itask_frontend:v1.1
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "500m"
+      limits:
+        memory: "128Mi"
+    ports:
+      - containerPort: 8080

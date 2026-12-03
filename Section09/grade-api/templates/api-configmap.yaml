@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grade-submission-api-configmap
+  namespace: grade-submission
+data:
+  DB_HOST: {{ .Values.data.DB_HOST}}
+  DB_PORT: {{ .Values.data.DB_PORT | quote }}
+  

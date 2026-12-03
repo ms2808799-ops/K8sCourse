@@ -1,0 +1,30 @@
+### Global Configurations 
+namespace: grade-submission
+
+### api Deploy Configurations 
+replicas: 2
+
+image :
+  repo : rslim087/kubernetes-course-grade-submission-api
+  tag : stateless-v3
+
+port : 3000
+
+readinessProbe:
+  path: /readyz
+  port: 3000
+
+livenessProbe:
+  path: /healthz
+  port: 3000
+
+### api Service Configurations 
+ports:
+   portnumber : 3000
+   targetPort : 3000
+
+### api configmap Configurations 
+
+data : 
+  DB_HOST : mongo-db
+  DB_PORT : "27017"
