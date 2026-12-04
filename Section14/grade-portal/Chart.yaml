@@ -1,0 +1,4 @@
+apiVersion: v2
+name: grade-submission-portal
+version: v1.0.0
+description: Grade Submission Portal Artifact (Frontend Microservice)

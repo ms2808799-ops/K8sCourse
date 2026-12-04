@@ -1,0 +1,4 @@
+apiVersion: v2
+name: grade-submission-api
+version: v1.0.3
+description: Grade Submission API Artifact (Backend Microservice)

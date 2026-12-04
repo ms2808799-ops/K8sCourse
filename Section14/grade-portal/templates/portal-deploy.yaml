@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.metadata.name}}
+  namespace: {{ .Values.metadata.namespace}}
+spec:
+  replicas: {{ .Values.specs_Deployment.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: frontend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: grade-submission
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/instance: grade-submission-portal
+    spec:
+      containers:
+      - name: {{ .Values.specs_pod.name }}
+        image: {{ .Values.specs_pod.image }}
+        envFrom:
+          - configMapRef:
+              name : grade-submission-portal-configmap 
+        ### Getting Operational ###
+        livenessProbe:
+          httpGet:
+            path: {{ .Values.specs_pod.reliability.livenessProbe.httpGet.path }}
+            port: {{ .Values.specs_pod.reliability.livenessProbe.httpGet.port }}
+          initialDelaySeconds: {{ .Values.specs_pod.reliability.livenessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .Values.specs_pod.reliability.livenessProbe.periodSeconds }}
+### Getting Operational by Componentes ### 
+        readinessProbe:
+          httpGet:
+            path: {{ .Values.specs_pod.reliability.readinessProbe.httpGet.path }}
+            port : {{ .Values.specs_pod.reliability.livenessProbe.httpGet.port }}
+        resources:
+          requests:
+              memory: {{ .Values.specs_pod.workload.resources.requests.memory}}
+              cpu: {{ .Values.specs_pod.workload.resources.requests.cpu }}
+          limits:
+              memory: {{ .Values.specs_pod.workload.resources.limits.memory }}
+        ports:
+          - containerPort: {{ .Values.specs_pod.ports.containerPort }}
+      
+    
